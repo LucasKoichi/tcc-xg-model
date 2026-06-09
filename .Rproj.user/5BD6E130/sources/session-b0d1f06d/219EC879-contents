@@ -1,6 +1,8 @@
 # install.packages("pROC", dependencies = TRUE)
 library(pROC)
 
+chutes_modelo <- read.csv("dados_limpos_copa22.csv")
+
 set.seed(2022) 
 
 amostra <- sample(c(TRUE, FALSE), nrow(chutes_modelo), replace = TRUE, prob = c(0.7, 0.3))
@@ -25,3 +27,6 @@ auc_valor <- auc(roc_obj)
 print(paste("Área sob a Curva (AUC):", round(auc_valor, 4)))
 
 plot(roc_obj, main = "Curva ROC - Modelo de Expected Goals", col = "darkblue", lwd = 2)
+
+saveRDS(modelo_xg, "modelo_xg_final.rds")
+write.csv(teste, "resultados_teste.csv", row.names = FALSE)

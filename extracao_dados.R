@@ -94,4 +94,4 @@ meu_modelo_xg_v2 <- glm(is_goal ~ distancia + angulo + is_cabeca,
 
 summary(meu_modelo_xg_v2)
 
-write.csv(chutes_modelo, "dados_finalizados_tcc.csv", row.names = FALSE)
+write.csv(chutes_modelo_sem_penalti, "dados_limpos_copa22.csv", row.names = FALSE)
